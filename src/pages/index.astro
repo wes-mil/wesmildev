@@ -1,0 +1,153 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { projects } from "../data/projects";
+
+const posts = (await getCollection("log", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const postCount = posts.length;
+const projectCount = projects.length;
+---
+
+<Base pageId="home" title="wesmil.dev — wes miller">
+  <header class="mb-12 sm:mb-14">
+    <div
+      class="rise-1 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-trace"
+    >
+      <span aria-hidden="true">──</span>
+      <span class="text-mauve">00</span>
+      <span class="text-faint">about</span>
+    </div>
+    <h1
+      class="font-display rise-2 mt-6 text-[clamp(2.6rem,7vw,5rem)] leading-[0.96] tracking-[-0.03em] font-[440] text-fg"
+    >
+      Hi, I'm Wes<span class="text-mauve">.</span>
+    </h1>
+  </header>
+
+  <article class="prose-dispatch rise-3 max-w-2xl">
+    <p>
+      I'm a software engineer with too many interests. Currently working at <a
+        href="https://specterops.io">SpecterOps</a
+      >, spending most of my time working on <a
+        href="https://github.com/SpecterOps/BloodHound">BloodHound</a
+      >.
+    </p>
+    <p>This is a place where I park my notes and projects.</p>
+  </article>
+
+  <!-- ── Two-tile link section ─────────────────────────────────────── -->
+  <section class="rise-4 mt-16 sm:mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <a
+      href="/log"
+      class="tile group relative overflow-hidden rounded-md border border-line/60 bg-panel/40 p-6 sm:p-7 flex flex-col min-h-48"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 opacity-70"
+        style={`background:
+          radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--ctp-mauve) 22%, transparent), transparent 55%),
+          radial-gradient(120% 80% at 0% 100%, color-mix(in oklab, var(--ctp-blue) 12%, transparent), transparent 55%);`}
+      >
+      </div>
+
+      <div
+        class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.22em] text-trace"
+      >
+        <span
+          ><span class="text-mauve">01</span><span class="text-trace">
+            · log</span
+          ></span
+        >
+        <span
+          class="flex items-center gap-1 text-faint group-hover:text-peach transition-colors"
+        >
+          read <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+
+      <h2
+        class="mt-7 font-display text-[1.7rem] sm:text-[2rem] leading-tight text-fg"
+      >
+        <span class="link-sweep">The log</span>
+      </h2>
+      <p class="mt-2 max-w-md text-[15px] leading-relaxed text-muted flex-1">
+        Engineering writing — the technical things that warrant their own page
+        on the internet.
+      </p>
+
+      <div
+        class="mt-6 font-mono text-[10.5px] uppercase tracking-[0.22em] text-faint"
+      >
+        {postCount}
+        {postCount === 1 ? "entry" : "entries"}
+      </div>
+
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-px -top-px h-7 w-7 border-r border-t border-mauve/30"
+      ></span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-px -left-px h-7 w-7 border-b border-l border-mauve/20"
+      ></span>
+    </a>
+
+    <a
+      href="/projects"
+      class="tile group relative overflow-hidden rounded-md border border-line/60 bg-panel/40 p-6 sm:p-7 flex flex-col min-h-48"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 opacity-70"
+        style={`background:
+          radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--ctp-peach) 22%, transparent), transparent 55%),
+          radial-gradient(120% 80% at 0% 100%, color-mix(in oklab, var(--ctp-blue) 12%, transparent), transparent 55%);`}
+      >
+      </div>
+
+      <div
+        class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.22em] text-trace"
+      >
+        <span
+          ><span class="text-peach">02</span><span class="text-trace">
+            · projects</span
+          ></span
+        >
+        <span
+          class="flex items-center gap-1 text-faint group-hover:text-peach transition-colors"
+        >
+          browse <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+
+      <h2
+        class="mt-7 font-display text-[1.7rem] sm:text-[2rem] leading-tight text-fg"
+      >
+        <span class="link-sweep">Projects</span>
+      </h2>
+      <p class="mt-2 max-w-md text-[15px] leading-relaxed text-muted flex-1">
+        A collection of links to things I've built. Some more serious than
+        others.
+      </p>
+
+      <div
+        class="mt-6 font-mono text-[10.5px] uppercase tracking-[0.22em] text-faint"
+      >
+        {projectCount}
+        {projectCount === 1 ? "project" : "projects"}
+      </div>
+
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-px -top-px h-7 w-7 border-r border-t border-peach/30"
+      ></span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-px -left-px h-7 w-7 border-b border-l border-peach/20"
+      ></span>
+    </a>
+  </section>
+</Base>

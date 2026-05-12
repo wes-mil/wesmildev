@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("log", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base
+  pageId="log"
+  title={`${post.data.title} · wesmil.dev`}
+  description={post.data.description}
+>
+  <article>
+    <header class="mb-12 max-w-3xl">
+      <div
+        class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-trace rise-1"
+      >
+        <span aria-hidden="true">──</span>  
+        <span class="text-mauve">log</span>
+        <span class="text-trace">·</span>
+        <time datetime={post.data.pubDate.toISOString()} class="text-faint">
+          {isoDate(post.data.pubDate)}
+        </time>
+        {
+          post.data.updatedDate && (
+            <span class="text-trace">
+              · upd.{" "}
+              <time datetime={post.data.updatedDate.toISOString()}>
+                {isoDate(post.data.updatedDate)}
+              </time>
+            </span>
+          )
+        }
+      </div>
+
+      <h1
+        class="font-display rise-2 mt-6 text-[clamp(2.1rem,5.4vw,3.75rem)] leading-[0.98] tracking-tight font-[440] text-fg"
+      >
+        {post.data.title}
+      </h1>
+
+      {
+        post.data.description && (
+          <p class="rise-3 mt-5 max-w-2xl font-newsreader-italic text-[1.12rem] leading-relaxed text-muted">
+            {post.data.description}
+          </p>
+        )
+      }
+
+      {
+        post.data.tags && post.data.tags.length > 0 && (
+          <ul class="rise-3 mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
+            {post.data.tags.map((t: string) => (
+              <li>#{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose-dispatch rise-4 max-w-2xl">
+      <Content />
+    </div>
+
+    <footer
+      class="mt-16 max-w-2xl border-t border-line/40 pt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-faint flex flex-wrap gap-x-5 gap-y-2"
+    >
+      <span class="text-trace"
+        ><span aria-hidden="true">──</span> end of post</span
+      >
+      <a href="/log" class="text-faint hover:text-peach link-sweep"
+        >← all posts</a
+      >
+    </footer>
+  </article>
+</Base>

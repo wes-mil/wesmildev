@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'log'>[];
+  /** Show the post's tags below the title. */
+  showTags?: boolean;
+  /** "compact" for tight lists on the landing page; "default" for the index. */
+  variant?: 'default' | 'compact';
+}
+
+const { posts, showTags = false, variant = 'default' } = Astro.props;
+
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<ol class="space-y-0 divide-y divide-line/40">
+  {posts.map((post, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const dateIso = isoDate(post.data.pubDate);
+    return (
+      <li class="group">
+        <a
+          href={`/log/${post.id}/`}
+          class="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 sm:gap-x-7 py-5 sm:py-6 transition-colors"
+        >
+          <span class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-trace group-hover:text-mauve transition-colors">
+            {num}
+          </span>
+
+          <div class="min-w-0">
+            <h3 class="font-display text-[1.35rem] sm:text-[1.55rem] font-medium leading-snug text-fg">
+              <span class="link-sweep">{post.data.title}</span>
+            </h3>
+            {variant === 'default' && post.data.description && (
+              <p class="mt-1.5 text-[15px] leading-relaxed text-muted line-clamp-2">
+                {post.data.description}
+              </p>
+            )}
+            {showTags && post.data.tags && post.data.tags.length > 0 && (
+              <ul class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.22em] text-faint">
+                {post.data.tags.slice(0, 4).map((t) => <li>#{t}</li>)}
+              </ul>
+            )}
+          </div>
+
+          <time
+            datetime={post.data.pubDate.toISOString()}
+            class="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-faint group-hover:text-peach transition-colors"
+          >
+            {dateIso}
+          </time>
+        </a>
+      </li>
+    );
+  })}
+</ol>

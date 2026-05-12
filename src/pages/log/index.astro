@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+
+const posts = (await getCollection("log", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Base
+  pageId="log"
+  title="Log · wesmil.dev"
+  description="Engineering writing by Wes Miller — mostly Go and the systems around it."
+>
+  <header class="mb-14">
+    <div
+      class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-trace rise-1"
+    >
+      <span aria-hidden="true">──</span>
+      <span class="text-mauve">01</span>
+      <span class="text-faint">log</span>
+      <span class="text-trace"
+        >· {posts.length} {posts.length === 1 ? "entry" : "entries"}</span
+      >
+    </div>
+    <h1
+      class="font-display rise-2 mt-6 text-[clamp(2.2rem,5.6vw,3.75rem)] leading-[0.98] tracking-tight font-[440] text-fg"
+    >
+      The <span class="italic text-fg/95">log</span><span class="text-mauve"
+        >.</span
+      >
+    </h1>
+    <p
+      class="rise-3 mt-5 max-w-xl font-newsreader-italic text-[1.06rem] leading-relaxed text-muted"
+    >
+      Engineering writing — the technical things that warrant their own page on
+      the internet.
+    </p>
+  </header>
+
+  <section class="rise-4">
+    {
+      posts.length > 0 ? (
+        <PostList posts={posts} />
+      ) : (
+        <p class="font-newsreader-italic text-muted">Nothing here yet.</p>
+      )
+    }
+  </section>
+
+  <p class="mt-14 font-mono text-[11px] uppercase tracking-[0.2em] text-trace">
+    <span aria-hidden="true">──</span> end of feed
+  </p>
+</Base>
