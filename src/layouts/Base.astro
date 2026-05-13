@@ -9,9 +9,11 @@ interface Props {
 
 const {
   title = "wesmil.dev",
-  description = "Wes Miller — software engineer in Philadelphia, writing about things he finds cool.",
+  description = "things that pique my interest",
   pageId,
 } = Astro.props;
+
+const ogTitle = title === "wesmil.dev" ? "Wes Miller" : title;
 
 const navLinks = [
   { id: "log", label: "log", href: "/log" },
@@ -52,7 +54,7 @@ const year = new Date().getFullYear();
     />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
   </head>
